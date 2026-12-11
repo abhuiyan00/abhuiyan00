@@ -1,0 +1,44 @@
+name: Dashboard
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/profile.json"
+      - ".github/scripts/**"
+      - ".github/workflows/dashboard.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build font outlines (first run only)
+        run: |
+          if [ ! -f .github/scripts/glyphs.json ]; then
+            python3 -m venv /tmp/fonts
+            /tmp/fonts/bin/pip install --quiet fonttools uharfbuzz
+            /tmp/fonts/bin/python .github/scripts/glyphs.py
+          fi
+
+      - name: Draw SVGs
+        env:
+          # The default token can read public data. Add a PROFILE_TOKEN secret
+          # if the contribution calendar ever comes back empty.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/build.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets .github/scripts/glyphs.json
+          git diff --cached --quiet || git commit -m "Refresh dashboard"
+          git push
