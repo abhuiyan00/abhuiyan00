@@ -1,0 +1,54 @@
+{
+  "user": "abhuiyan00",
+  "tags": ["Master's student", "Evolutionary search", "Data forensics", "Full-stack"],
+  "meta": [
+    ["building", "Wrocław University of Science and Technology"],
+    ["pin", "Wrocław, Poland"]
+  ],
+  "stack": [
+    ["Python", "#3572A5"],
+    ["TypeScript", "#3178C6"],
+    ["JavaScript", "#F1E05A"],
+    ["Java", "#B07219"],
+    ["C++20", "#F34B7D"],
+    ["Scala 3", "#C22D40"],
+    ["Kotlin", "#A97BFF"],
+    ["SQL", "#E38C00"],
+    ["React", "#61DAFB"],
+    ["Angular", "#DD0031"],
+    ["Three.js", "#8B949E"],
+    ["Node.js", "#5FA04E"],
+    ["Django", "#44B78B"],
+    ["Spring Boot", "#6DB33F"],
+    ["PyTorch", "#EE4C2C"],
+    ["Neo4j", "#4581C3"]
+  ],
+  "projects": [
+    {
+      "repo": "peak-memory-operator-ordering",
+      "blurb": "Master's thesis. Evolutionary search for operator orders that lower peak memory, scored against exact optima and certified bounds."
+    },
+    {
+      "repo": "browser_game_stickfps",
+      "title": "stickfps",
+      "blurb": "A 5v5 tactical shooter in the browser: Three.js client, server-authoritative WebSocket game server, bots and two maps."
+    },
+    {
+      "repo": "labour-fraud-analysis-a-forensic-data-investigation",
+      "title": "labour-fraud-analysis",
+      "blurb": "Forensic investigation of a staffing network: synthetic data with the real case's patterns, an offline case viewer and a Streamlit dashboard."
+    },
+    {
+      "repo": "nn-function-approx",
+      "blurb": "Type a function and hide part of it. Networks written from scratch in NumPy race classical fits to recover what they never saw."
+    },
+    {
+      "repo": "TestClub",
+      "blurb": "Notes, spaced-review practice and mock exams for six lecture courses. Free, unofficial, and your progress stays in your browser."
+    },
+    {
+      "repo": "data-structures-and-algorithms",
+      "blurb": "A Java library where every complexity claim is a test: each structure counts its own work and the suite fits the growth class."
+    }
+  ]
+}
